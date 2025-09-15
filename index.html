@@ -164,12 +164,12 @@
         L.control.layers(baseMaps, overlayMaps).addTo(map);
 
         // Scale
-        var scale = L.control.scale();
-        scale.addTo(map);
         var scale = L.control.scale({
             maxWidht: 200,
+            position: "topright",
             imperial: false,
         });
+        scale.addTo(map);
 
         // Geolocation
         map.locate({
