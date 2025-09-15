@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gokertanrisever/leaflet-ruler@master/src/leaflet-ruler.css"
+        integrity="sha384-P9DABSdtEY/XDbEInD3q+PlL+BjqPCXGcF8EkhtKSfSTr/dS5PBKa9+/PMkW2xsY" crossorigin="anonymous" />
+    <link rel="stylesheet"
+        href="leaflet.mouseCoordinate-master\leaflet.mouseCoordinate-master\dist\leaflet.mousecoordinate.css" />
+
+    <style>
+        #map {
+            width: 100%;
+            height: 100vh;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/gh/gokertanrisever/leaflet-ruler@master/src/leaflet-ruler.js"
+        integrity="sha384-8SqKZR7V8uOetpjjbcNJHvwuHpb074WS0UXjCLhzfJUqYn3B/uWx1WVv5mwRp1mV"
+        crossorigin="anonymous"></script>
+    <script
+        src="leaflet.mouseCoordinate-master\leaflet.mouseCoordinate-master\dist\leaflet.mousecoordinate.js"></script>
+    <script>
+        // Inisialisasi peta
+        var map = L.map('map').setView([-7.2462451, 112.7378368], 13);
+
+        // Basemap OSM
+        var osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        });
+
+        // Basemap Esri
+        var Esri_WorldImagery = L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+        });
+
+        // Basemap Rupabumi BIG
+        var rupabumiindonesia = L.tileLayer(
+            'https://geoservices.big.go.id/rbi/rest/services/BASEMAP/Rupabumi_Indonesia/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Badan Informasi Geospasial'
+        });
+
+        // Google Hybrid
+        var Google_Hybrid = L.tileLayer(
+            'https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            subdomains: ["mt0", "mt1", "mt2", "mt3"],
+            attribution: 'Google'
+        });
+
+        // F4map
+        var F4map = L.tileLayer(
+            'https://tile.f4map.com/tiles/f4_2d/{z}/{x}/{y}.png', {
+            maxZoom: 20,
+            attribution: 'F4map'
+        });
+
+        // Tambahkan basemap default
+        Esri_WorldImagery.addTo(map);
+
+        // Marker
+        var marker1 = L.marker([-7.2462451, 112.7378368]).addTo(map)
+            .bindPopup('Wilayah menunjukan titik yang Anda klik "SURABAYA".');
+
+        var marker2 = L.marker([-7.4631516, 112.4320221]).addTo(map)
+            .bindPopup('Wilayah menunjukan titik yang Anda klik "MOJOKERTO".');
+
+        var marker3 = L.marker([-7.8109979, 112.0045853]).addTo(map)
+            .bindPopup('Wilayah menunjukan titik yang Anda klik "KEDIRI".');
+
+        // Circle
+        var circle1 = L.circle([-7.2462451, 112.7378368], {
+            color: "red",
+            opacity: 1,
+            fillColor: "#f44",
+            fillOpacity: 0.5,
+            radius: 10100,
+        }).addTo(map).bindTooltip("Buffering area Surabaya", { sticky: true });
+
+        var circle2 = L.circle([-7.4631516, 112.4320221], {
+            color: "red",
+            opacity: 1,
+            fillColor: "#f44",
+            fillOpacity: 0.5,
+            radius: 10100,
+        }).addTo(map).bindTooltip("Buffering area Mojokerto", { sticky: true });
+
+        var circle3 = L.circle([-7.7661666, 112.5889206], {
+            color: "red",
+            opacity: 1,
+            fillColor: "#f44",
+            fillOpacity: 0.5,
+            radius: 10100,
+        }).addTo(map).bindTooltip("Buffering area Malang", { sticky: true });
+
+        // Polyline
+        var vertexPolyline = [
+            [-7.2462451, 112.7378368],
+            [-7.4631516, 112.4320221],
+            [-7.7661666, 112.5889206],
+            [-7.8109979, 112.0045853],
+        ];
+
+        var polyline = L.polyline(vertexPolyline, {
+            color: "red",
+            weight: 3,
+            opacity: 1,
+        }).addTo(map);
+        // Polygon
+        var vertexPolygon = [
+            [-7.5342923, 112.7220440],
+            [-7.5336963, 112.6228237],
+            [-7.5883505, 112.6099491],
+            [-7.6571487, 112.6022243],
+            [-7.6497439, 112.7998199]
+        ];
+        var polygon = L.polygon(vertexPolygon, {
+            color: "purple", // warna garis
+            weight: 3, // ketebalan garis
+            opacity: 1, // opacity garis
+            fillColor: "#0f3", // warna fill
+            fillOpacity: 0.5, // opacity fill
+        });
+
+        // Menambahkan polygon ke dalam peta
+        polygon.addTo(map);
+        // Control Layer
+        var baseMaps = {
+            "OpenStreetMap": osm,
+            "Esri World Imagery": Esri_WorldImagery,
+            "Rupa Bumi Indonesia": rupabumiindonesia,
+            "Google Hybrid": Google_Hybrid,
+            "F4map": F4map,
+        };
+
+        var overlayMaps = {
+            "Marker 1 (Surabaya)": marker1,
+            "Marker 2 (Mojokerto)": marker2,
+            "Marker 3 (Kediri)": marker3,
+            "Circle Surabaya": circle1,
+            "Circle Mojokerto": circle2,
+            "Circle Malang": circle3,
+            "Polyline": polyline
+        };
+
+        L.control.layers(baseMaps, overlayMaps).addTo(map);
+
+        // Scale
+        var scale = L.control.scale();
+        scale.addTo(map);
+        var scale = L.control.scale({
+            maxWidht: 200,
+            imperial: false,
+        });
+
+        // Geolocation
+        map.locate({
+            setView: true,
+            maxZoom: 16,
+        });
+
+        // Fungsi untuk menampilkan lokasi
+        function onLocationFound(e) {
+            var radius = e.accuracy / 2;
+
+            // Menampilkan marker pada lokasi 
+            L.marker(e.latlng).addTo(map).bindPopup("Anda berada dalam radius " + radius + " meter dari titik ini").openPopup();
+
+            // Menampilkan circle pada lokasi
+            L.circle(e.latlng, radius).addTo(map);
+        }
+
+        map.on("locationfound", onLocationFound);
+
+        // Fungsi untuk menampilkan pesan error
+        function onLocationError(e) {
+            alert(e.message);
+        }
+        map.on("locationerror", onLocationError);
+        L.control.ruler().addTo(map);
+
+        L.control.mouseCoordinate({ utm: true, gpslong: false}).addTo(map);
+    </script>
+</body>
+
+</html>
